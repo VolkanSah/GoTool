@@ -1,0 +1,21 @@
+GoTool - Alleskoenner fuer die Oculus Go
+========================================
+Voraussetzung: Windows 10/11 (PowerShell ist dabei) und dein platform-tools-Ordner.
+
+Start
+  1. GoTool-Ordner irgendwo entpacken (am einfachsten in deinen platform-tools-Ordner, dann findet es adb.exe selbst).
+     Sonst fragt GoTool beim ersten Start nach dem Pfad und merkt ihn sich (GoTool.config.json).
+  2. GoTool.bat doppelklicken -> Menue.
+  3. Oder: eine APK auf GoTool.bat ziehen -> wird installiert (-r, ueberschreibt) und die App startet.
+
+Der schnelle Ablauf statt "Sideload rein/raus"
+  D = Deploy. Nimmt die neueste APK aus dem Ordner apks\ (oder aus dem gebauten Projekt), installiert drueber und startet.
+  B = Projekt bauen + Deploy in einem Schritt (braucht JDK 11-17 + Android-SDK, siehe Menue T).
+  L = Live-Log in eigenem Fenster, nur fuer die Ziel-App.
+  P = Proxy-Selbsttest: leitet Port 8080 der Brille auf den PC (adb forward) und prueft TLS 1.3 und Beispielseiten.
+      Du kannst den Proxy damit auch im PC-Browser ausprobieren, ohne die Brille aufzusetzen.
+
+Wichtig
+  - Beim ersten Mal in der Brille "USB-Debugging zulassen" bestaetigen.
+  - Ist die APK anders signiert als die installierte, fragt GoTool, ob es deinstallieren soll (App-Daten gehen dabei verloren).
+  - GoTool.ps1 wurde ohne echte Brille geschrieben und nur auf Syntax geprueft. Meldet etwas Fehler: Text kopieren und schicken.
