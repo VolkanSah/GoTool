@@ -643,16 +643,6 @@ function Do-Power([string]$what) {
     switch ($what) {
         'reboot' { if (Confirm-YN 'Brille neu starten?' $true) { [void](Adb @('reboot')); Ok 'Neustart ausgeloest' } }
         'off'    { if (Confirm-YN 'Brille ausschalten?' $true) { [void](Sh 'reboot -p'); Ok 'Ausschalten ausgeloest' } }
-        'home'   { [void](Sh 'input keyevent KEYCODE_HOME'); Ok 'Home gedrueckt' }
-        'awake'  {
-            [void](Sh 'am broadcast -a com.oculus.vrpowermanager.prox_close')
-            [void](Sh 'input keyevent KEYCODE_WAKEUP')
-            Ok 'Naeherungssensor wird als "aufgesetzt" simuliert (Brille bleibt an, bis Neustart oder Menue K nochmal mit 2).'
-            if ((Read-Host 'Zurueck auf Normalbetrieb? 2 = ja, Enter = nein').Trim() -eq '2') {
-                [void](Sh 'am broadcast -a com.oculus.vrpowermanager.automation_disable')
-                Ok 'Normalbetrieb'
-            }
-        }
     }
 }
 
@@ -701,7 +691,6 @@ function Show-Menu {
     Say '  A  Apps auf der Brille (starten, loeschen, sichern ...)'
     Say '  F  Screenshot              I  Geraete-Info'
     Say '  W  WLAN-ADB einrichten     N  WLAN-ADB trennen'
-    Say '  H  Home-Taste              K  Brille wachhalten (ohne Aufsetzen)'
     Say '  R  Neustart                O  Ausschalten'
     Say '  M  Eigener adb-Befehl      Z  ADB-Server neu starten'
     Say '  T  Einstellungen           Q  Beenden'
@@ -739,8 +728,6 @@ while ($true) {
         'I' { Run-Safe { Do-Info }; Wait-Key }
         'W' { Run-Safe { Do-WifiAdb }; Wait-Key }
         'N' { Run-Safe { $r = Invoke-Native $script:AdbPath @('disconnect') 20; Say ($r.out + $r.err).Trim(); $script:Serial = $null }; Wait-Key }
-        'H' { Run-Safe { Do-Power 'home' }; Wait-Key }
-        'K' { Run-Safe { Do-Power 'awake' }; Wait-Key }
         'R' { Run-Safe { Do-Power 'reboot' }; Wait-Key }
         'O' { Run-Safe { Do-Power 'off' }; Wait-Key }
         'M' { Run-Safe { Do-Custom }; Wait-Key }
