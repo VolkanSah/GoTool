@@ -1,0 +1,10 @@
+usefull:
+first M than root
+back menu than M again tahn shell and you can work as root
+some infos you can test , if you need
+
+getprop ro.boot.flash.locked
+getprop ro.boot.verifiedbootstate
+getprop ro.build.branch
+getprop ro.build.display.id
+getprop ro.build.fingerprint
