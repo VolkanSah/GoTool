@@ -1,5 +1,5 @@
 # GoTool - An all-in-one tool for the Oculus Go
-> sorry first in german the tool, i craft always in german first for my self. Will add english version soon. Readme written by my agent after reading sourcecode. This Project is nearly 50 % Vibecode
+> sorry first in german this  tool, i craft always in german first for my self. Will add english version soon. Readme written by my agent after reading sourcecode. This Project is nearly 50 % Vibecode ups not this projekt: this Project: was 50 % vibecode: [Not a Porn App](https://github.com/VolkanSah/GoTube/)
 
 GoTool is a Windows toolset for the Oculus Go. It uses your own `platform-tools` folder with `adb.exe`. No installer and no extra dependencies.
 
