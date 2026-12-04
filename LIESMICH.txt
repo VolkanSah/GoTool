@@ -3,7 +3,7 @@ GoTool - Alleskoenner fuer die Oculus Go
 Voraussetzung: Windows 10/11 (PowerShell ist dabei) und dein platform-tools-Ordner.
 
 Start
-  1. GoTool-Ordner irgendwo entpacken (am einfachsten in deinen platform-tools-Ordner, dann findet es adb.exe selbst).
+  1. GoTool-Ordner irgendwo entpacken (deinen platform-tools-Ordner einfach in den Ordner GoTools stecken, dann findet es adb.exe selbst).
      Sonst fragt GoTool beim ersten Start nach dem Pfad und merkt ihn sich (GoTool.config.json).
   2. GoTool.bat doppelklicken -> Menue.
   3. Oder: eine APK auf GoTool.bat ziehen -> wird installiert (-r, ueberschreibt) und die App startet.
@@ -19,3 +19,5 @@ Wichtig
   - Beim ersten Mal in der Brille "USB-Debugging zulassen" bestaetigen.
   - Ist die APK anders signiert als die installierte, fragt GoTool, ob es deinstallieren soll (App-Daten gehen dabei verloren).
   - GoTool.ps1 wurde ohne echte Brille geschrieben und nur auf Syntax geprueft. Meldet etwas Fehler: Text kopieren und schicken.
+
+Andere Tools werde ich später erklären. Sprechen aber für sich. 
